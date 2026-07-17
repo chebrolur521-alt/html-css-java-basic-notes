@@ -1,0 +1,162 @@
+# HTML Notes — Web Development Course
+
+## 1. What is HTML?
+HTML (HyperText Markup Language) is the standard markup language used to create the structure and content of web pages. It is not a programming language — it has no logic — it simply describes the content and structure of a page using **elements** and **tags**.
+
+## 2. Basic Structure of an HTML Document
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Title</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <p>This is a paragraph.</p>
+</body>
+</html>
+```
+
+- `<!DOCTYPE html>` — tells the browser this is an HTML5 document.
+- `<html>` — the root element of the page.
+- `<head>` — contains metadata (not visible on the page): title, character set, links to CSS, viewport settings.
+- `<body>` — contains all visible content of the page.
+
+## 3. Tags, Elements, and Attributes
+- **Tag**: `<p>` (opening) and `</p>` (closing)
+- **Element**: `<p>This is text</p>` (opening tag + content + closing tag)
+- **Attribute**: extra information added inside the opening tag
+  ```html
+  <a href="https://example.com" target="_blank">Visit Site</a>
+  ```
+  Here `href` and `target` are attributes.
+
+Some elements are **self-closing** (void elements) and don't need a closing tag:
+```html
+<img src="photo.jpg" alt="A photo">
+<br>
+<hr>
+<input type="text">
+```
+
+## 4. Headings and Paragraphs
+```html
+<h1>Main Heading</h1>
+<h2>Sub Heading</h2>
+<h3>Smaller Heading</h3>
+<!-- down to h6 -->
+<p>A paragraph of text.</p>
+```
+Use headings in order (h1 → h6) for accessibility and SEO — don't skip levels just for styling.
+
+## 5. Text Formatting Tags
+| Tag | Purpose |
+|---|---|
+| `<strong>` | Important text (bold) |
+| `<em>` | Emphasized text (italic) |
+| `<br>` | Line break |
+| `<hr>` | Horizontal rule/divider |
+| `<span>` | Inline generic container |
+| `<mark>` | Highlighted text |
+| `<small>` | Smaller text |
+
+## 6. Links and Images
+```html
+<a href="https://google.com">Go to Google</a>
+<a href="about.html">About Page</a>   <!-- relative link -->
+<a href="#section2">Jump to Section 2</a>  <!-- anchor link -->
+
+<img src="dog.jpg" alt="A brown dog" width="300" height="200">
+```
+- `alt` text is essential for accessibility and shows if the image fails to load.
+
+## 7. Lists
+```html
+<!-- Unordered list -->
+<ul>
+    <li>Apple</li>
+    <li>Banana</li>
+</ul>
+
+<!-- Ordered list -->
+<ol>
+    <li>Step One</li>
+    <li>Step Two</li>
+</ol>
+```
+
+## 8. Tables
+```html
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+    </tr>
+    <tr>
+        <td>Ravi</td>
+        <td>21</td>
+    </tr>
+</table>
+```
+
+## 9. Forms
+```html
+<form action="/submit" method="POST">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Enter your name">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+
+    <label for="gender">Gender:</label>
+    <select id="gender" name="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <input type="checkbox" id="subscribe" name="subscribe">
+    <label for="subscribe">Subscribe to newsletter</label>
+
+    <button type="submit">Submit</button>
+</form>
+```
+Common input types: `text`, `email`, `password`, `number`, `date`, `checkbox`, `radio`, `file`, `submit`.
+
+## 10. Semantic HTML5 Elements
+Semantic tags describe the *meaning* of content, improving accessibility and SEO.
+```html
+<header>Site header / navigation</header>
+<nav>Navigation links</nav>
+<main>Main content of the page</main>
+<section>A thematic grouping of content</section>
+<article>Self-contained content (blog post, news article)</article>
+<aside>Sidebar content</aside>
+<footer>Site footer</footer>
+```
+
+## 11. Div and Span
+- `<div>` — block-level generic container, used for layout/grouping.
+- `<span>` — inline generic container, used to style small pieces of text.
+
+## 12. Comments
+```html
+<!-- This is a comment and won't be shown in the browser -->
+```
+
+## 13. Best Practices
+1. Always use lowercase tag names.
+2. Close all tags properly (except void elements).
+3. Use semantic tags instead of only `<div>` everywhere.
+4. Always include `alt` attributes on images.
+5. Use proper indentation for readability.
+6. Validate your HTML using the W3C Validator.
+
+## 14. Practice Exercise
+Create a simple "Personal Portfolio" page with:
+- A header with your name and navigation links
+- An "About Me" section
+- A list of your skills
+- A contact form
+- A footer with copyright text

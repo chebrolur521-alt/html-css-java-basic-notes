@@ -1,0 +1,143 @@
+/* CSS Notes — Web Development Course */
+
+/* 1. What is CSS?
+   CSS (Cascading Style Sheets) is used to style and lay out HTML elements.
+   HTML provides structure; CSS provides appearance. */
+
+/* 2. Ways to Add CSS
+   Inline CSS: <p style="color: red;">Red text</p>
+   Internal CSS: <style> p { color: red; } </style>
+   External CSS: <link rel="stylesheet" href="style.css"> */
+
+/* 3. CSS Syntax
+   selector { property: value; }
+   Example: */
+
+p {
+    color: blue;
+    font-size: 16px;
+}
+
+/* 4. Selectors
+   Element: p { } - all <p> tags
+   Class: .box { } - elements with class="box"
+   ID: #header { } - element with id="header"
+   Universal: * { } - all elements
+   Descendant: div p { } - <p> inside a <div>
+   Child: div > p { } - direct <p> child of <div>
+   Group: h1, h2, p { } - multiple selectors together
+   Pseudo-class: a:hover { } - element in a specific state
+   Attribute: input[type="text"] - elements with matching attribute */
+
+/* 5. The Box Model
+   Margin → space outside the border
+   Border → the edge of the box
+   Padding → space inside the border, around content
+   Content → the actual text/image */
+
+.box {
+    width: 200px;
+    padding: 10px;
+    border: 2px solid black;
+    margin: 20px;
+    box-sizing: border-box; /* width includes padding & border */
+}
+
+/* 6. Colors and Backgrounds */
+
+p.text-sample {
+    color: #333333;
+    background-color: rgb(240, 240, 240);
+    background-image: url('bg.jpg');
+    background-size: cover;
+}
+
+/* 7. Typography */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: underline;
+    letter-spacing: 1px;
+}
+
+/* 8. Display and Visibility */
+
+div { display: block; }
+span { display: inline; }
+.inline-box { display: inline-block; }
+.hidden { display: none; }
+.invisible { visibility: hidden; }
+
+/* 9. Positioning */
+
+.static   { position: static; }
+.relative { position: relative; top: 10px; left: 5px; }
+.absolute { position: absolute; top: 0; right: 0; }
+.fixed    { position: fixed; bottom: 0; }
+.sticky   { position: sticky; top: 0; }
+
+/* 10. Flexbox (1-dimensional layout) */
+
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.item { flex: 1; }
+
+/* 11. CSS Grid (2-dimensional layout) */
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 15px;
+}
+.grid-item { grid-column: span 2; }
+
+/* 12. Responsive Design (Media Queries) */
+
+@media (max-width: 768px) {
+    .container { flex-direction: column; }
+}
+
+/* 13. Transitions and Animations */
+
+button {
+    transition: background-color 0.3s ease;
+}
+button:hover { background-color: green; }
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.fade { animation: fadeIn 1s ease-in; }
+
+/* 14. Units
+   px - fixed pixels
+   %  - relative to parent
+   em - relative to parent font-size
+   rem - relative to root font-size
+   vw / vh - relative to viewport width/height */
+
+/* 15. Best Practices
+   1. Prefer external CSS files over inline styles.
+   2. Use classes over IDs for reusable styling.
+   3. Use Flexbox/Grid instead of old float-based layouts.
+   4. Keep specificity low; avoid !important unless necessary.
+   5. Organize CSS with comments and consistent naming (e.g., BEM). */
+
+/* 16. Practice Exercise
+   Style the portfolio page from the HTML notes:
+   - Add a navigation bar using Flexbox
+   - Style the skills list as a Grid of cards
+   - Add hover effects on buttons/links
+   - Make the layout responsive for mobile screens */
